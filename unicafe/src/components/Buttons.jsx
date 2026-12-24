@@ -6,7 +6,7 @@ const Buttons = () => {
       <button>neutral</button>
       <button>bad</button>
     </div>
-  )
-}
+  );
+};
 
-export default Buttons
+export default Buttons;
