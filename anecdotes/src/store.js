@@ -19,7 +19,18 @@ const asObject = (anecdote) => ({
 
 const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
-  actions: {},
+  actions: {
+    vote: (anecdoteId) =>
+      set((state) => ({
+        anecdotes: state.anecdotes.map((anecdote) =>
+          anecdote.id === anecdoteId
+            ? { ...anecdote, votes: anecdote.votes + 1 }
+            : anecdote,
+        ),
+      })),
+  },
 }));
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes);
+export const useAnecdoteActions = () =>
+  useAnecdoteStore((state) => state.actions);
