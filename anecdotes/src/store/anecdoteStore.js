@@ -18,7 +18,7 @@ const useAnecdoteStore = create((set, get) => ({
         (anecdote) => anecdote.id === anecdoteId,
       );
 
-      if (!anecdoteToUpdate) return;
+      if (!anecdoteToUpdate) return false;
 
       try {
         const updatedAnecdote = await anecdoteService.update(anecdoteId, {
@@ -30,8 +30,10 @@ const useAnecdoteStore = create((set, get) => ({
             anecdote.id === updatedAnecdote.id ? updatedAnecdote : anecdote,
           ),
         }));
+        return true;
       } catch (err) {
         console.error(err.message);
+        return false;
       }
     },
     add: async (content) => {
@@ -40,8 +42,10 @@ const useAnecdoteStore = create((set, get) => ({
         set((state) => ({
           anecdotes: state.anecdotes.concat(newAnecdote),
         }));
+        return true;
       } catch (err) {
         console.error(err.message);
+        return false;
       }
     },
     setFilter: (value) => set(() => ({ filter: value })),

@@ -1,15 +1,21 @@
-import { useAnecdoteActions } from "../store";
+import { useAnecdoteActions, useNotificationActions } from "../store";
 
 const AnecdoteForm = () => {
   const { add } = useAnecdoteActions();
+  const { announce } = useNotificationActions();
 
-  const addAnecdote = (event) => {
+  const addAnecdote = async (event) => {
     event.preventDefault();
     const anecdote = event.target.anecdote.value.trim();
     if (anecdote) {
-      add(anecdote);
+      const ok = await add(anecdote);
+      if (ok) {
+        announce(`'${anecdote}' added successfully`);
+        event.target.reset();
+      } else {
+        announce("failed to add anecdote, please try again later");
+      }
     }
-    event.target.reset();
   };
 
   return (
