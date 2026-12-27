@@ -48,6 +48,26 @@ const useAnecdoteStore = create((set, get) => ({
         return false;
       }
     },
+    remove: async (anecdoteId) => {
+      const anecdoteToRemove = get().anecdotes.find(
+        (anecdote) => anecdote.id === anecdoteId,
+      );
+
+      if (!anecdoteToRemove || anecdoteToRemove.votes !== 0) return false;
+
+      try {
+        await anecdoteService.remove(anecdoteId);
+        set((state) => ({
+          anecdotes: state.anecdotes.filter(
+            (anecdote) => anecdote.id !== anecdoteId,
+          ),
+        }));
+        return true;
+      } catch (err) {
+        console.error(err.message);
+        return false;
+      }
+    },
     setFilter: (value) => set(() => ({ filter: value })),
   },
 }));
