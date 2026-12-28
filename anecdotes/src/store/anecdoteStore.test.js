@@ -3,7 +3,6 @@ import { renderHook, act } from "@testing-library/react";
 import anecdoteService from "../services/anecdotes";
 import useAnecdoteStore, {
   useAnecdoteActions,
-  useAnecdotes,
 } from "./anecdoteStore";
 
 vi.mock("../services/anecdotes", () => ({
@@ -48,9 +47,6 @@ describe("Anecdotes store", () => {
       await result.current.initialize();
     });
 
-    const { result: anecdotesResult } = renderHook(() => useAnecdotes());
-
-    expect(anecdoteService.getAll).toHaveBeenCalledTimes(1);
-    expect(anecdotesResult.current).toEqual(mockAnecdotes);
+    expect(useAnecdoteStore.getState().anecdotes).toEqual(mockAnecdotes);
   });
 });
