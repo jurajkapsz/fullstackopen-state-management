@@ -3,6 +3,7 @@ import { renderHook, act } from "@testing-library/react";
 import anecdoteService from "../services/anecdotes";
 import useAnecdoteStore, {
   useAnecdoteActions,
+  useAnecdotes,
 } from "./anecdoteStore";
 
 vi.mock("../services/anecdotes", () => ({
@@ -48,5 +49,46 @@ describe("Anecdotes store", () => {
     });
 
     expect(useAnecdoteStore.getState().anecdotes).toEqual(mockAnecdotes);
+  });
+
+  test("returned anecdotes from the store are sorted by votes descending", async () => {
+    const anecdotes = [
+      {
+        content: "Make it work, then make it fast",
+        id: "1",
+        votes: 0,
+      },
+      {
+        content: "There are two hard things in computer science",
+        id: "2",
+        votes: 10,
+      },
+      {
+        content: "Untested code is broken code",
+        id: "3",
+        votes: 3,
+      },
+    ];
+
+    useAnecdoteStore.setState({ anecdotes });
+    const { result } = renderHook(() => useAnecdotes());
+
+    expect(result.current).toEqual([
+      {
+        content: "There are two hard things in computer science",
+        id: "2",
+        votes: 10,
+      },
+      {
+        content: "Untested code is broken code",
+        id: "3",
+        votes: 3,
+      },
+      {
+        content: "Make it work, then make it fast",
+        id: "1",
+        votes: 0,
+      },
+    ]);
   });
 });
