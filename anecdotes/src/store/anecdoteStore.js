@@ -78,11 +78,13 @@ export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes);
   const filter = useAnecdoteStore((state) => state.filter);
 
+  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes);
+
   return filter
-    ? anecdotes.filter((anecdote) =>
+    ? sortedAnecdotes.filter((anecdote) =>
         anecdote.content.toLowerCase().includes(filter.toLowerCase()),
       )
-    : anecdotes;
+    : sortedAnecdotes;
 };
 
 export const useAnecdoteActions = () =>

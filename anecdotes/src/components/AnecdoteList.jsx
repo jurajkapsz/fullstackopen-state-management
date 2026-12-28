@@ -9,8 +9,6 @@ const AnecdoteList = () => {
   const { vote, remove } = useAnecdoteActions();
   const { announce } = useNotificationActions();
 
-  const sortedAnecdotes = anecdotes.toSorted((a, b) => b.votes - a.votes);
-
   const handleVote = async (anecdote) => {
     const ok = await vote(anecdote.id);
     if (ok) {
@@ -31,7 +29,7 @@ const AnecdoteList = () => {
 
   return (
     <>
-      {sortedAnecdotes.map((anecdote) => (
+      {anecdotes.map((anecdote) => (
         <div key={anecdote.id}>
           <div>{anecdote.content}</div>
           <div>
