@@ -91,4 +91,39 @@ describe("Anecdotes store", () => {
       },
     ]);
   });
+
+  test("useAnecdotes returns only anecdotes matching the filter", async () => {
+    const anecdotes = [
+      {
+        content: "Make it work, then make it fast",
+        id: "1",
+        votes: 0,
+      },
+      {
+        content: "There are two hard things in computer science",
+        id: "2",
+        votes: 10,
+      },
+      {
+        content: "Untested code is broken code",
+        id: "3",
+        votes: 3,
+      },
+    ];
+
+    useAnecdoteStore.setState({ anecdotes });
+
+    const { result: anecdoteActions } = renderHook(() => useAnecdoteActions());
+    act(() => anecdoteActions.current.setFilter("Make it work"));
+
+    const { result } = renderHook(() => useAnecdotes());
+
+    expect(result.current).toEqual([
+      {
+        content: "Make it work, then make it fast",
+        id: "1",
+        votes: 0,
+      },
+    ]);
+  });
 });
