@@ -126,4 +126,30 @@ describe("Anecdotes store", () => {
       },
     ]);
   });
+
+  test("voting action increases votes by one", async () => {
+    const anecdote = {
+      content: "Make it work, then make it fast",
+      id: "1",
+      votes: 3,
+    };
+
+    useAnecdoteStore.setState({ anecdotes: [anecdote] });
+
+    anecdoteService.update.mockResolvedValueOnce({
+      ...anecdote,
+      votes: 4,
+    });
+
+    const success = await useAnecdoteStore.getState().actions.vote("1");
+
+    expect(useAnecdoteStore.getState().anecdotes).toEqual([
+      {
+        ...anecdote,
+        votes: 4,
+      },
+    ]);
+
+    expect(success).toBe(true);
+  });
 });
