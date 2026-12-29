@@ -1,18 +1,18 @@
-import AnecdoteForm from './components/AnecdoteForm'
-import Notification from './components/Notification'
+import AnecdoteForm from "./components/AnecdoteForm";
+import Notification from "./components/Notification";
 
 const App = () => {
   const handleVote = (anecdote) => {
-    console.log('vote')
-  }
+    console.log("vote");
+  };
 
   const anecdotes = [
     {
-      content: 'If it hurts, do it more often',
-      id: '47145',
+      content: "If it hurts, do it more often",
+      id: "47145",
       votes: 0,
     },
-  ]
+  ];
 
   return (
     <div>
@@ -31,7 +31,7 @@ const App = () => {
         </div>
       ))}
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
