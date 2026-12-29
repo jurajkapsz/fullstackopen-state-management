@@ -1,4 +1,4 @@
-import { describe, expect, test, beforeEach, vi } from "vitest";
+import { describe, expect, it, beforeEach, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import useAnecdoteStore from "../store/anecdoteStore";
@@ -17,7 +17,7 @@ describe("<AnecdoteList />", () => {
     vi.clearAllMocks();
   });
 
-  test("component renders anecdotes in descending votes order", () => {
+  it("component renders anecdotes in descending votes order", () => {
     const anecdotes = [
       {
         content: "anecdote least votes",
@@ -49,7 +49,7 @@ describe("<AnecdoteList />", () => {
     ]);
   });
 
-  test("component receives filtered anecdotes", () => {
+  it("component receives filtered anecdotes", () => {
     useAnecdoteStore.setState({
       anecdotes: [
         {
@@ -78,7 +78,7 @@ describe("<AnecdoteList />", () => {
     ).toBeNull();
   });
 
-  test("vote action increases votes on an anecdote", async () => {
+  it("vote action increases votes on an anecdote", async () => {
     useAnecdoteStore.setState({
       anecdotes: [
         {

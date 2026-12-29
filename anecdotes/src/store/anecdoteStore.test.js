@@ -1,4 +1,4 @@
-import { describe, test, expect, beforeEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import anecdoteService from "../services/anecdotes";
 import useAnecdoteStore, {
@@ -21,7 +21,7 @@ describe("Anecdotes store", () => {
     vi.clearAllMocks();
   });
 
-  test("initialize loads anecdotes from the backend", async () => {
+  it("initialize loads anecdotes from the backend", async () => {
     const mockAnecdotes = [
       {
         content: "Make it work, then make it fast",
@@ -51,7 +51,7 @@ describe("Anecdotes store", () => {
     expect(useAnecdoteStore.getState().anecdotes).toEqual(mockAnecdotes);
   });
 
-  test("returned anecdotes from the store are sorted by votes descending", async () => {
+  it("returned anecdotes from the store are sorted by votes descending", async () => {
     const anecdotes = [
       {
         content: "Make it work, then make it fast",
@@ -92,7 +92,7 @@ describe("Anecdotes store", () => {
     ]);
   });
 
-  test("useAnecdotes returns only anecdotes matching the filter", async () => {
+  it("useAnecdotes returns only anecdotes matching the filter", async () => {
     const anecdotes = [
       {
         content: "Make it work, then make it fast",
@@ -127,7 +127,7 @@ describe("Anecdotes store", () => {
     ]);
   });
 
-  test("voting action increases votes by one", async () => {
+  it("voting action increases votes by one", async () => {
     const anecdote = {
       content: "Make it work, then make it fast",
       id: "1",
