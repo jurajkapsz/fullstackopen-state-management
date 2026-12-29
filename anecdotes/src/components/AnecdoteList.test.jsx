@@ -17,6 +17,38 @@ describe("<AnecdoteList />", () => {
     vi.clearAllMocks();
   });
 
+  test("component renders anecdotes in descending votes order", () => {
+    const anecdotes = [
+      {
+        content: "anecdote least votes",
+        id: "1",
+        votes: 0,
+      },
+      {
+        content: "anecdote most votes",
+        id: "2",
+        votes: 10,
+      },
+      {
+        content: "anecdote middle votes",
+        id: "3",
+        votes: 3,
+      },
+    ];
+
+    useAnecdoteStore.setState({ anecdotes });
+
+    render(<AnecdoteList />);
+
+    const content = screen.getAllByText("anecdote", { exact: false });
+
+    expect(content.map((anecdoteEl) => anecdoteEl.textContent)).toEqual([
+      "anecdote most votes",
+      "anecdote middle votes",
+      "anecdote least votes",
+    ]);
+  });
+
   test("component receives filtered anecdotes", () => {
     useAnecdoteStore.setState({
       anecdotes: [
