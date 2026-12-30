@@ -1,18 +1,29 @@
+import { useAnecdotes } from "./hooks/useAnecdotes";
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
 
 const App = () => {
+  const { anecdotes, isPending, isError, queryError } = useAnecdotes();
+
   const handleVote = (anecdote) => {
     console.log("vote");
   };
 
-  const anecdotes = [
-    {
-      content: "If it hurts, do it more often",
-      id: "47145",
-      votes: 0,
-    },
-  ];
+  if (isPending) {
+    return (
+      <div>
+        <mark>loading data...</mark>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div>
+        <mark>{`Server error: ${queryError.message}`}</mark>
+      </div>
+    );
+  }
 
   return (
     <div>
