@@ -7,3 +7,15 @@ export async function getAnecdotes() {
 
   return response.json();
 }
+
+export async function createAnecdote(newAnecdote) {
+  const response = await fetch(baseUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newAnecdote),
+  });
+
+  if (!response.ok) throw new Error("Failed to create new anecdote");
+
+  return response.json();
+}
