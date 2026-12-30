@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { getAnecdotes, createAnecdote } from "../requests";
+import { getAnecdotes, createAnecdote, updateAnecdote } from "../requests";
 
 export function useAnecdotes() {
   const queryClient = useQueryClient();
@@ -19,9 +19,26 @@ export function useAnecdotes() {
     },
   });
 
+  const updateAnecdoteMutation = useMutation({
+    mutationFn: updateAnecdote,
+    onSuccess: (updatedAnecdote) => {
+      // Manual local state update:
+      queryClient.setQueryData(["anecdotes"], (prev) =>
+        prev.map((anecdote) =>
+          anecdote.id === updatedAnecdote.id ? updatedAnecdote : anecdote,
+        ),
+      );
+
+      // Also works:
+      // queryClient.invalidateQueries({ queryKey: ["anecdotes"] });
+    },
+  });
+
   return {
     anecdotes: result.data,
     addAnecdote: (content) => newAnecdoteMutation.mutate({ content, votes: 0 }),
+    voteForAnecdote: (anecdote) =>
+      updateAnecdoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 }),
     isPending: result.isPending,
     isError: result.isError,
     queryError: result.error,

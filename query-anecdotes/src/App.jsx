@@ -3,11 +3,8 @@ import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
 
 const App = () => {
-  const { anecdotes, isPending, isError, queryError } = useAnecdotes();
-
-  const handleVote = (anecdote) => {
-    console.log("vote");
-  };
+  const { anecdotes, voteForAnecdote, isPending, isError, queryError } =
+    useAnecdotes();
 
   if (isPending) {
     return (
@@ -37,7 +34,7 @@ const App = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => handleVote(anecdote)}>vote</button>
+            <button onClick={() => voteForAnecdote(anecdote)}>vote</button>
           </div>
         </div>
       ))}
