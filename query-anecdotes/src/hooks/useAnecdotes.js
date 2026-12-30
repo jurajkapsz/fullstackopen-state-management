@@ -41,6 +41,5 @@ export function useAnecdotes() {
       updateAnecdoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 }),
     isPending: result.isPending,
     isError: result.isError,
-    queryError: result.error,
   };
 }

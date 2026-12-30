@@ -3,7 +3,7 @@ import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
 
 const App = () => {
-  const { anecdotes, voteForAnecdote, isPending, isError, queryError } =
+  const { anecdotes, voteForAnecdote, isPending, isError } =
     useAnecdotes();
 
   if (isPending) {
@@ -17,7 +17,7 @@ const App = () => {
   if (isError) {
     return (
       <div>
-        <mark>{`Server error: ${queryError.message}`}</mark>
+        <mark>anecdote service not available due to problems in server</mark>
       </div>
     );
   }
