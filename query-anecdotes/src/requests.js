@@ -2,10 +2,12 @@ const baseUrl = new URL("anecdotes", "http://localhost:3001");
 
 export async function getAnecdotes() {
   const response = await fetch(baseUrl);
+  const responseBody = await response.json().catch(() => ({}));
 
-  if (!response.ok) throw new Error("Failed to fetch anecdotes");
+  if (!response.ok)
+    throw new Error(responseBody.error ?? "Failed to fetch anecdotes");
 
-  return response.json();
+  return responseBody;
 }
 
 export async function createAnecdote(newAnecdote) {
@@ -15,9 +17,12 @@ export async function createAnecdote(newAnecdote) {
     body: JSON.stringify(newAnecdote),
   });
 
-  if (!response.ok) throw new Error("Failed to create new anecdote");
+  const responseBody = await response.json().catch(() => ({}));
 
-  return response.json();
+  if (!response.ok)
+    throw new Error(responseBody.error ?? "Failed to create new anecdote");
+
+  return responseBody;
 }
 
 export async function updateAnecdote(updatedAnecdote) {
@@ -27,8 +32,12 @@ export async function updateAnecdote(updatedAnecdote) {
     body: JSON.stringify(updatedAnecdote),
   });
 
-  if (!response.ok)
-    throw new Error(`Failed to update anecdote ${updatedAnecdote.id}`);
+  const responseBody = await response.json().catch(() => ({}));
 
-  return response.json();
+  if (!response.ok)
+    throw new Error(
+      responseBody.error ?? `Failed to update anecdote ${updatedAnecdote.id}`,
+    );
+
+  return responseBody;
 }

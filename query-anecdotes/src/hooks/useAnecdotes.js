@@ -20,6 +20,9 @@ export function useAnecdotes() {
       queryClient.setQueryData(["anecdotes"], anecdotes.concat(newAnecdote));
       notify(`anecdote '${newAnecdote.content}' created`);
     },
+    onError: (error) => {
+      notify(error.message);
+    },
   });
 
   const voteMutation = useMutation({
@@ -36,6 +39,9 @@ export function useAnecdotes() {
       // queryClient.invalidateQueries({ queryKey: ["anecdotes"] });
 
       notify(`anecdote '${updatedAnecdote.content}' voted`);
+    },
+    onError: (error) => {
+      notify(error.message);
     },
   });
 
