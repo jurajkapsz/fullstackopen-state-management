@@ -1,8 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { getAnecdotes, createAnecdote, updateAnecdote } from "../requests";
+import { useNotification } from "./useNotification";
 
 export function useAnecdotes() {
   const queryClient = useQueryClient();
+  const { notify } = useNotification();
 
   const result = useQuery({
     queryKey: ["anecdotes"],
@@ -16,10 +18,11 @@ export function useAnecdotes() {
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(["anecdotes"]);
       queryClient.setQueryData(["anecdotes"], anecdotes.concat(newAnecdote));
+      notify(`anecdote '${newAnecdote.content}' created`);
     },
   });
 
-  const updateAnecdoteMutation = useMutation({
+  const voteMutation = useMutation({
     mutationFn: updateAnecdote,
     onSuccess: (updatedAnecdote) => {
       // Manual local state update:
@@ -31,6 +34,8 @@ export function useAnecdotes() {
 
       // Also works:
       // queryClient.invalidateQueries({ queryKey: ["anecdotes"] });
+
+      notify(`anecdote '${updatedAnecdote.content}' voted`);
     },
   });
 
@@ -38,7 +43,7 @@ export function useAnecdotes() {
     anecdotes: result.data,
     addAnecdote: (content) => newAnecdoteMutation.mutate({ content, votes: 0 }),
     voteForAnecdote: (anecdote) =>
-      updateAnecdoteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 }),
+      voteMutation.mutate({ ...anecdote, votes: anecdote.votes + 1 }),
     isPending: result.isPending,
     isError: result.isError,
   };
