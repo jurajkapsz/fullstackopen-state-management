@@ -1,5 +1,8 @@
-import { useState, useEffect } from "react";
-import { NotificationContext } from "./NotificationContext";
+import { useState, useEffect, createContext } from "react";
+
+const NotificationContext = createContext();
+
+export default NotificationContext;
 
 export const NotificationContextProvider = ({ children }) => {
   const [notification, setNotification] = useState(null);

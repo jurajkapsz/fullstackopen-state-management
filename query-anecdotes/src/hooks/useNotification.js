@@ -1,11 +1,10 @@
 import { useContext } from "react";
-import { NotificationContext } from "../NotificationContext";
+import NotificationContext from "../NotificationContext";
 
 export function useNotification() {
-  const { notification, notify } = useContext(NotificationContext);
+  const { notification } = useContext(NotificationContext);
 
   return {
     notification,
-    notify,
   };
 }
