@@ -5,7 +5,7 @@ const AnecdoteForm = () => {
 
   const onCreate = (event) => {
     event.preventDefault();
-    addAnecdote(event.target.anecdote.value);
+    addAnecdote(event.target.anecdote.value.trim());
     event.target.reset();
   };
 
